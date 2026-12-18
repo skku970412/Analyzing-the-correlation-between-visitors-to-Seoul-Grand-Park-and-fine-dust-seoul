@@ -1,21 +1,36 @@
-# Analyzing the correlation between visitors to Seoul Grand Park and fine dust
+# 미세먼지 농도와 서울대공원 입장객 수
 
+성균관대학교 데이터분석입문 팀 프로젝트입니다. 종로에서 측정한 미세먼지 농도와 서울대공원 일별 입장객 수의 관계를 평일과 주말로 나누어 분석했습니다.
 
+[분석 노트북](Project_Final-1.ipynb) · [PDF 보고서](Analyzing%20the%20correlation%20between%20visitors%20to%20Seoul%20Grand%20Park%20and%20fine%20dust.pdf) · [최종 보고서 DOCX](152.%20명율합작%20최종%20보고서.docx)
 
-This project was conducted as the final project for the course "Introduction to Data Analysis" at Sungkyunkwan University.
+## 회귀 결과
 
-## Team Members
-- 이재욱 (2016310179): Data collection and code development
-- 이환 (2021314833): Code development and report writing
-- 정희진 (2021311469): Presentation material production
-- 최준영 (2021312353): Video recording of the presentation
+노트북에 저장된 단순선형회귀 계수입니다. 표의 숫자는 미세먼지 농도가 1 µg/m³ 높을 때 회귀선에서 예상하는 입장객 수 차이입니다.
 
-The goal of this project was to analyze the correlation between the number of visitors to Seoul Grand Park and the level of fine dust in the air. The data was collected through various sources and analyzed using data analysis techniques. The results of the analysis are presented in the report and the presentation.
+| 입장객 기준 | 평일 기울기 | 주말 기울기 |
+| --- | ---: | ---: |
+| 전체 입장객 | +16.58 | +73.37 |
+| 유료 입장객 | +5.97 | +62.18 |
 
-## Files
-- `Project_Final-1.ipynb`: Jupyter notebook used for analyzing the data
-- `Analyzing the correlation between visitors to Seoul Grand Park and fine dust.pdf`: Report summarizing the analysis and results
-- `presentation.pptx`: Presentation slides summarizing the analysis and results
--  data: for data
+두 집단 모두 주말의 기울기가 더 컸습니다. 측정소와 공원 위치가 다르고 날씨, 계절, 행사 등 다른 요인도 작용하므로 이 결과만으로 인과관계를 판단할 수 없습니다.
 
-Please refer to the report and presentation for more details on the analysis and results.
+## 다시 분석하기
+
+```sh
+python -m pip install jupyterlab pandas matplotlib scikit-learn
+jupyter lab Project_Final-1.ipynb
+```
+
+[입장객 자료](서울대공원%20입장객_1_10.csv)는 UTF-8, [종로 미세먼지 자료](종로미세먼지_1_10.csv)는 CP949로 읽습니다. 노트북과 두 CSV를 같은 디렉터리에 두세요.
+
+> 유료 입장객 그래프 두 곳은 기존 평일 모델의 계수를 참조합니다. 위 표는 각각 `n_weekday_model`과 `n_weekend_model`의 출력값을 사용했습니다. 그래프를 다시 그릴 때도 해당 모델의 기울기와 절편을 사용해야 합니다.
+
+## 팀원과 역할
+
+| 이름 | 담당 |
+| --- | --- |
+| 이재욱 | 데이터 수집, 코드 개발 |
+| 이환 | 코드 개발, 보고서 작성 |
+| 정희진 | 발표 자료 제작 |
+| 최준영 | 발표 영상 녹화 |
